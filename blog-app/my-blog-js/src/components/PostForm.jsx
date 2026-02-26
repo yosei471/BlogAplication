@@ -1,58 +1,5 @@
-// import React, { useState } from 'react'
-// import { supabase } from '../supabaseClient'
-
-// export default function PostForm({ user, onPostCreated }) {
-//   const [title, setTitle] = useState('')
-//   const [content, setContent] = useState('')
-
-//   const handleSubmit = async (e) => {
-//     e.preventDefault()
-
-//     // 投稿時だけログインチェック
-//     if (!user) {
-//       alert('投稿するにはログインしてください')
-//       return
-//     }
-
-//     try {
-//       const { data, error } = await supabase
-//         .from('posts')
-//         .insert([{ title, content, user_id: user.id }])
-//         .select()
-
-//       if (error) throw error
-
-//       onPostCreated(data[0]) // 親コンポーネントに投稿を渡す
-//       setTitle('')
-//       setContent('')
-//     } catch (err) {
-//       console.error(err)
-//     }
-//   }
-
-//   return (
-//     <form onSubmit={handleSubmit} style={{ marginBottom: '24px' }}>
-//       <input
-//         type="text"
-//         placeholder="タイトル"
-//         value={title}
-//         onChange={e => setTitle(e.target.value)}
-//         style={{ width: '100%', padding: '8px', marginBottom: '8px', borderRadius: '4px', border: '1px solid #ccc' }}
-//       />
-//       <textarea
-//         placeholder="内容"
-//         value={content}
-//         onChange={e => setContent(e.target.value)}
-//         style={{ width: '100%', padding: '8px', marginBottom: '8px', borderRadius: '4px', border: '1px solid #ccc', minHeight: '80px' }}
-//       />
-//       <button type="submit" style={{ backgroundColor: '#0070F3', color: '#fff' }}>投稿する</button>
-//     </form>
-//   )
-// }
-
-// src/components/PostForm.jsx
 import React, { useState } from 'react'
-import { supabase } from '../supabaseClient'
+import { supabase } from './supabaseClient'
 
 export default function PostForm({ user, onPostCreated }) {
   const [title, setTitle] = useState('')
@@ -60,8 +7,6 @@ export default function PostForm({ user, onPostCreated }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-
-    // 投稿時のみログインチェック
     if (!user) {
       alert('投稿するにはログインしてください')
       return
@@ -70,33 +15,33 @@ export default function PostForm({ user, onPostCreated }) {
     const { data, error } = await supabase
       .from('posts')
       .insert([{ title, content, user_id: user.id }])
-      .select() // insert後のデータを取得
+      .select()
 
-    if (error) {
-      console.error('投稿エラー:', error)
-    } else {
+    if (error) console.error('投稿エラー:', error)
+    else {
       onPostCreated(data[0])
       setTitle('')
       setContent('')
+      alert('投稿成功！')
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ marginBottom: '24px' }}>
+    <form onSubmit={handleSubmit} style={{ margin:'24px 0' }}>
       <input
         type="text"
         placeholder="タイトル"
         value={title}
         onChange={e => setTitle(e.target.value)}
-        style={{ width: '100%', padding: '8px', marginBottom: '8px', borderRadius: '4px', border: '1px solid #ccc' }}
+        style={{ width:'100%', padding:'8px', marginBottom:'8px', borderRadius:'4px', border:'1px solid #ccc' }}
       />
       <textarea
         placeholder="内容"
         value={content}
         onChange={e => setContent(e.target.value)}
-        style={{ width: '100%', padding: '8px', marginBottom: '8px', borderRadius: '4px', border: '1px solid #ccc', minHeight: '80px' }}
+        style={{ width:'100%', padding:'8px', marginBottom:'8px', borderRadius:'4px', border:'1px solid #ccc', minHeight:'80px' }}
       />
-      <button type="submit" style={{ backgroundColor: '#0070F3', color: '#fff' }}>投稿する</button>
+      <button type="submit" style={{ backgroundColor:'#0070F3', color:'#fff', padding:'8px 16px' }}>投稿する</button>
     </form>
   )
 }
